@@ -1,3 +1,5 @@
+package ATLASPROJECT;
+
 interface RankedSequence<E> {
     public E elementAtRank(int r);
 
@@ -7,7 +9,7 @@ interface RankedSequence<E> {
 
     public void deleteAtRank(int r);
 
-    public int length();
+    public int getSize();
 
     public boolean isEmpty();
 }

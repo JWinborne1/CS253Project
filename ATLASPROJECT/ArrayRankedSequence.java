@@ -1,14 +1,22 @@
+package ATLASPROJECT;
+
 public class ArrayRankedSequence<E> implements RankedSequence<E> {
     private Object[] elements;
     private int size;
     private int capacity;
 
+    /**
+     * Constructs an empty ArrayRankedSequence with an initial capacity of 10
+     */
     public ArrayRankedSequence() {
         this.capacity = 10; 
         this.elements = new Object[capacity];
         this.size = 0;
     }
 
+    /**
+     * Increases the capacity of the underlying array when it is full
+     */
     private void grow() {
         capacity += 10;
         Object[] newElements = new Object[capacity];
@@ -16,6 +24,28 @@ public class ArrayRankedSequence<E> implements RankedSequence<E> {
         elements = newElements;
     }
 
+    
+
+    /**
+     * Adds an element to the end of the sequence
+     * 
+     * @param e
+     */
+    public void add(E e) {
+        if (size == capacity) {
+            grow();
+        }
+        elements[size] = e;
+        size++;
+    }
+
+    /**
+     * Returns the element at the specified rank
+     * 
+     * @param r
+     * @return
+     */
+    @SuppressWarnings("unchecked")
     @Override
     public E elementAtRank(int r) {
         if (r < 0 || r >= size) {
@@ -24,6 +54,12 @@ public class ArrayRankedSequence<E> implements RankedSequence<E> {
         return (E) elements[r];
     }
 
+    /**
+     * Replaces the element at the specified rank with the specified element
+     * 
+     * @param r
+     * @param e
+     */
     @Override
     public void replaceAtRank(int r, E e) {
         if (r < 0 || r >= size) {
@@ -32,6 +68,12 @@ public class ArrayRankedSequence<E> implements RankedSequence<E> {
         elements[r] = e;
     }
 
+    /**
+     * Inserts an element at the specified rank
+     * 
+     * @param r
+     * @param e
+     */
     @Override
     public void insertAtRank(int r, E e) {
         if (r < 0 || r > size) throw new IndexOutOfBoundsException();
@@ -42,6 +84,11 @@ public class ArrayRankedSequence<E> implements RankedSequence<E> {
         size++;
     }   
 
+    /**
+     * Deletes the element at the specified rank
+     * 
+     * @param r
+     */
     @Override
     public void deleteAtRank(int r) {
         if (r < 0 || r >= size) {
@@ -52,11 +99,21 @@ public class ArrayRankedSequence<E> implements RankedSequence<E> {
         size--;
     }
 
+    /**
+     * Returns the number of elements in the sequence
+     * 
+     * @return
+     */
     @Override
     public int getSize() {
         return size;
     }
 
+    /**
+     * Returns true if the sequence is empty, false otherwise
+     * 
+     * @return
+     */
     @Override
     public boolean isEmpty() {
         return size == 0;

@@ -1,15 +1,17 @@
+package ATLASPROJECT;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
+import java.io.Serializable;
 
-public class Task {
+public class Task implements Serializable {
     private int ID;
     private String name;
     private String dueDate; // Format: YYYYMMDD
     private int priority;
     private boolean isCompleted;
     private long timeLeft; // in minutes
-    DateTimeFormatter format = DateTimeFormatter.BASIC_ISO_DATE;
+    private static final DateTimeFormatter format = DateTimeFormatter.BASIC_ISO_DATE;
     
 // Main constructor with explicit parameters
 public Task(int taskID, String taskName, String dueDate, int priority, boolean isCompleted, long timeLeft){
@@ -23,7 +25,7 @@ public Task(int taskID, String taskName, String dueDate, int priority, boolean i
 
 // Simplified constructor that only takes four paraneters and assumes the other fields
 public Task(int taskID, String taskName, String dueDate, int priority) {
-    this.ID = getID();
+    this.ID = taskID;
     this.name = taskName;
     this.dueDate = dueDate;
     this.priority = priority;
@@ -88,7 +90,7 @@ public Task(int taskID, String taskName, String dueDate, int priority) {
         taskDesc += "\nTime Left: " + timeLeft + " days";
         }
         if(timeLeft < 0){
-            taskDesc += " OVERDUE!!!";
+            taskDesc += "\nTime Left: " + Math.abs(timeLeft) + " days OVERDUE!!!";
         }
         taskDesc += "\nComplete: " + isCompleted;
         return taskDesc;
