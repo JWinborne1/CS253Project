@@ -1,18 +1,28 @@
+package ATLASPROJECT;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
+import java.io.Serializable;
 
-public class Task {
+public class Task implements Serializable {
     private int ID;
     private String name;
     private String dueDate; // Format: YYYYMMDD
     private int priority;
     private boolean isCompleted;
     private long timeLeft; // in minutes
-    LinkedList<Task> taskList = new LinkedList<>();
-    DateTimeFormatter format = DateTimeFormatter.BASIC_ISO_DATE;
+    private static final DateTimeFormatter format = DateTimeFormatter.BASIC_ISO_DATE;
     
-// Main constructor with explicit parameters
+/**
+ * Creates a new Task with the specified parameters.
+ * 
+ * @param taskID Custom ID for the task
+ * @param taskName Name of the task
+ * @param dueDate Due date of the task in YYYYMMDD format
+ * @param priority Priority of the task 1-5, 1 high
+ * @param isCompleted if its complete
+ * @param timeLeft Time left for the task in minutes
+ */
 public Task(int taskID, String taskName, String dueDate, int priority, boolean isCompleted, long timeLeft){
     this.ID = taskID;
     this.name = taskName;
@@ -22,9 +32,16 @@ public Task(int taskID, String taskName, String dueDate, int priority, boolean i
     this.timeLeft = timeLeft;
 }
 
-// Simplified constructor that only takes four paraneters and assumes the other fields
+/**
+ * Creates a new Task with the abstracted parameters.
+ * 
+ * @param taskID Custom ID for the task
+ * @param taskName Name of the task
+ * @param dueDate Due date of the task in YYYYMMDD format
+ * @param priority Priority of the task 1-5, 1 high
+ */
 public Task(int taskID, String taskName, String dueDate, int priority) {
-    this.ID = getID();
+    this.ID = taskID;
     this.name = taskName;
     this.dueDate = dueDate;
     this.priority = priority;
@@ -32,6 +49,7 @@ public Task(int taskID, String taskName, String dueDate, int priority) {
     this.timeLeft = getTimeLeft();
 }
     
+
     public int getID() {
         return ID;
         }
@@ -51,6 +69,7 @@ public Task(int taskID, String taskName, String dueDate, int priority) {
         return isCompleted;
         
     }
+
     public long getTimeLeft() {
         LocalDate time = LocalDate.now();
         String T = time.toString();
@@ -58,8 +77,20 @@ public Task(int taskID, String taskName, String dueDate, int priority) {
         return timeLeft;
     }
 
-    public void setID(int id){
-        ID = id;
+    public void setID(int i){
+        ID = i;
+    }
+
+    public void setName(String n){
+        name = n;
+    }
+
+    public void setDueDate(String d){
+        dueDate = d;
+    }
+
+    public void setPriority(int p){
+        priority = p;
     }
 
     public void setIsCompleted(boolean c){
@@ -72,18 +103,15 @@ public Task(int taskID, String taskName, String dueDate, int priority) {
         taskDesc += "\nTask: " + name;
         taskDesc += "\nDue: " + dueDate;
         taskDesc += "\nPriority: " + priority;
+        if(timeLeft > -1){
         taskDesc += "\nTime Left: " + timeLeft + " days";
+        }
+        if(timeLeft < 0){
+            taskDesc += "\nTime Left: " + Math.abs(timeLeft) + " days OVERDUE!!!";
+        }
         taskDesc += "\nComplete: " + isCompleted;
         return taskDesc;
 
     }
-
-
-
-    
-
-  
-    
-    
     
 }

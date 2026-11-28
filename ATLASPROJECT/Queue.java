@@ -1,5 +1,7 @@
+package ATLASPROJECT;
+
 public interface Queue<E> {
-    public void enqueue(E val);
+    public void enqueue(E e);
 
     public E dequeue();
 
@@ -7,4 +9,6 @@ public interface Queue<E> {
 
     public boolean isEmpty();
 
+    public int getSize();
+    
 }
