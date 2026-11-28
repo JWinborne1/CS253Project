@@ -9,7 +9,6 @@ public class Task {
     private int priority;
     private boolean isCompleted;
     private long timeLeft; // in minutes
-    LinkedList<Task> taskList = new LinkedList<>();
     DateTimeFormatter format = DateTimeFormatter.BASIC_ISO_DATE;
     
 // Main constructor with explicit parameters
@@ -32,6 +31,7 @@ public Task(int taskID, String taskName, String dueDate, int priority) {
     this.timeLeft = getTimeLeft();
 }
     
+
     public int getID() {
         return ID;
         }
@@ -58,8 +58,20 @@ public Task(int taskID, String taskName, String dueDate, int priority) {
         return timeLeft;
     }
 
-    public void setID(int id){
-        ID = id;
+    public void setID(int i){
+        ID = i;
+    }
+
+    public void setName(String n){
+        name = n;
+    }
+
+    public void setDueDate(String d){
+        dueDate = d;
+    }
+
+    public void setPriority(int p){
+        priority = p;
     }
 
     public void setIsCompleted(boolean c){
@@ -72,7 +84,12 @@ public Task(int taskID, String taskName, String dueDate, int priority) {
         taskDesc += "\nTask: " + name;
         taskDesc += "\nDue: " + dueDate;
         taskDesc += "\nPriority: " + priority;
+        if(timeLeft > -1){
         taskDesc += "\nTime Left: " + timeLeft + " days";
+        }
+        if(timeLeft < 0){
+            taskDesc += " OVERDUE!!!";
+        }
         taskDesc += "\nComplete: " + isCompleted;
         return taskDesc;
 

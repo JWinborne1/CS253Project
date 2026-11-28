@@ -3,19 +3,19 @@ import java.lang.reflect.Method;
 import java.util.Scanner;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.LinkedList;
 import java.time.Year;
 import java.time.LocalDate;
 import java.util.function.Predicate;
+
 @SuppressWarnings("unused")
 public class ATLAS{
     
-    private static LinkedList<Task> taskList = new LinkedList<>();
+    private static ArrayRankedSequence<Task> taskList = new ArrayRankedSequence<>();
     public static void main(String[] args) {
   
         initializeMemoryTasks();
         startUpSequence();
-       
-       
        
         
     }
@@ -23,7 +23,7 @@ public class ATLAS{
     private static void startUpSequence() {
         System.out.println("Starting up A.T.L.A.S...");
         Scanner scanner = new Scanner(System.in);
-        System.out.println("Enter your name: "); // Later store this in memory for repeat visits
+        System.out.print("Enter your name: "); // Later store this in memory for repeat visits
         String name = scanner.nextLine();
         System.out.println("Hello " + name + ", How may I assist a wonderful person like you today!");
 
@@ -32,72 +32,51 @@ public class ATLAS{
             choice = ATLASMenu(scanner);
             switch (choice) {
                 case 1:
-                    System.out.println("Adding a new task for you...");
-                    System.out.print("Please Enter the task name: ");
-                    String taskName = scanner.nextLine();
-                    String dueDate = "";
-                    do{
-                        System.out.print("Enter due date (YYYYMMDD): ");
-                        dueDate = scanner.next();    
-                        if(!checkValidDate(dueDate)) System.out.println("Sorry, that is not a valid date...\nEnter Another");
-                    }while(!checkValidDate(dueDate));
-                    
-                    System.out.print("How important is this task? Priority (1[High]-5[Low]): ");
-                    int priority = scanner.nextInt();
-                
-                    Task newTask = createTask(taskName, dueDate, priority);
-                    taskList.addBack(newTask);
-                    System.out.println("Task has been added successfully!\n" + newTask.toString());
-                    
+                    taskGenerator(scanner);
                     break;
                 case 2:
                     System.out.println("These are your current high priority tasks");
-                    if(!listTasksByFilter(task -> task.getPriority() < 2, Comparator.comparing(Task::getPriority))) System.out.println("No High priority tasks, You're good for now...");
+                    if(!listTasksByFilter(task -> task.getPriority() < 2, Comparator.comparing(Task::getPriority))) 
+                        System.out.println("No High priority tasks, You're good for now...");
                     
                     break;
                 case 3:
-                    System.out.println("3. View All Tasks");
+                    System.out.println("Here are all of your tasks, Try to get some done woulda:");
                     orderTasksByFilter(Comparator.comparing(Task::getID));
                     listAllTasks();
-                    System.out.println();
-                        do{
-                            choice = filter(scanner);
-                            switch(choice){
-                                case 1:
-                                    System.out.println("Sorting...");
-                                    orderTasksByFilter(Comparator.comparing(Task::getID));
-                                    listAllTasks();
-                                    System.out.println("\nSorted by: ID");
+                    System.out.println("\nWould you like to sort or edit tasks? \n1. Return to Main Menu \n2. Edit a Task \n3. Sort Tasks \n0. Quit");
+                    choice = scanner.nextInt();
+                    switch(choice){
+                        case 1:
+                            System.out.println("Returning to Main Menu...");
+                            break;
+                        case 2:
+                            int taskID = chooseTask(scanner);
+                            if(taskID == 0) break;
+                                Task taskToEdit = null;
+                            for(int i = 0; i < taskList.getSize(); i++){
+                                Task task = getTaskAtIndex(i);
+                                if(task.getID() == taskID){
+                                    taskToEdit = task;
                                     break;
-                                case 2:
-                                    System.out.println("Sorting...");
-                                    orderTasksByFilter(Comparator.comparing(Task::getName));
-                                    listAllTasks();
-                                    System.out.println("\nSorted by: Name");
-                                    break;
-                                case 3:
-                                    System.out.println("Sorting...");
-                                    orderTasksByFilter(Comparator.comparing(Task::getPriority));
-                                    listAllTasks();
-                                    System.out.println("\nSorted by: Priority");
-                                    break;
-                                case 4:
-                                    System.out.println("Sorting...");
-                                    orderTasksByFilter(Comparator.comparing(Task::getTimeLeft));
-                                    listAllTasks();
-                                    System.out.println("\nSorted by: TimeLeft");
-                                    break;
-                                case 5:
-                                    System.out.println("Returning to Main Menu...");
-                                    break;
-                                case 0:
-                                    break;
-                                default:
-                                    System.out.println("Invalid Filter!");
-                                    
+                                }
                             }
-                        }while(choice != 0 && choice != 5);
-                    
+                            if(taskToEdit != null){
+                                System.out.println("Here is the task you are editing:\n" + taskToEdit.toString() + "\n");
+                                editTask(taskToEdit, scanner);
+                            } else {
+                                System.out.println("Sorry, but the task with ID: " + taskID + " was not found.");
+                            }
+                            break;
+                        case 3:
+                            filterToSort(scanner);
+                            break;
+                        case 0:
+                            System.out.println("Quitting... Goodbye!");
+                            break;
+                        default:
+                            System.out.println("Invalid option.");
+                    }
 
                     break;
                 case 4:
@@ -113,7 +92,7 @@ public class ATLAS{
                     
             }
             System.out.println();
-        } while (choice != 0);
+        } while (choice != 00);
 
         scanner.close();
        
@@ -126,12 +105,142 @@ public class ATLAS{
         // TO BE IMPLEMENTED
     }
 
+    private static void taskGenerator(Scanner scanner){
+        System.out.println("Adding a new task for you...");
+        System.out.print("Please Enter the task name: ");
+        String taskName = scanner.nextLine();
+        String dueDate = "";
+        do{
+            System.out.print("Enter due date (YYYYMMDD): ");
+            dueDate = scanner.next();    
+            if(!checkValidDate(dueDate)) System.out.println("Sorry, that is not a valid date...\nEnter Another");
+            }while(!checkValidDate(dueDate));
+                    
+        System.out.print("How important is this task? Priority (1[High]-5[Low]): ");
+        int priority = scanner.nextInt();
+        Task newTask = createTask(taskName, dueDate, priority);
+        taskList.addBack(newTask);
+        System.out.println("Task has been added successfully!\n" + newTask.toString());
+    }
+
+    private static void filterToSort(Scanner scanner){
+        int choice;
+        do{
+            choice = filter(scanner);
+            switch(choice){
+                case 1:
+                    System.out.println("Returning to Main Menu...");
+                    break;
+                case 2:
+                    System.out.println("Sorting...");
+                    orderTasksByFilter(Comparator.comparing(Task::getID));
+                    listAllTasks();
+                    System.out.println("\nSorted by: ID");
+                    break;
+                case 3:
+                    System.out.println("Sorting...");
+                    orderTasksByFilter(Comparator.comparing(Task::getName));
+                    listAllTasks();
+                    System.out.println("\nSorted by: Name");
+                    break;
+                case 4:
+                    System.out.println("Sorting...");
+                    orderTasksByFilter(Comparator.comparing(Task::getPriority));
+                    listAllTasks();
+                    System.out.println("\nSorted by: Priority");
+                    break;
+                case 5:
+                    System.out.println("Sorting...");
+                    orderTasksByFilter(Comparator.comparing(Task::getTimeLeft));
+                    listAllTasks();
+                    System.out.println("\nSorted by: TimeLeft");
+                    break;
+                case 0:
+                    System.out.println("Quitting... Goodbye!");
+                    break;
+                default:
+                    System.out.println("Invalid Filter!");
+                    
+            }
+        }while(choice != 0 && choice != 5);
+    }
+
+    private static int chooseTask(Scanner scanner){
+        System.out.print("Enter the ID of the task you want to choose (0 to cancel): ");
+        int taskID = scanner.nextInt();
+        scanner.nextLine();
+        return taskID;
+    }
+
+    private static int editTaskPrompt(Scanner scanner){
+        System.out.println("1. Return to Main Menu");
+        System.out.println("2. Edit Task Name");
+        System.out.println("3. Edit Due Date");
+        System.out.println("4. Edit Priority");
+        System.out.println("5. Mark as Completed");
+        System.out.println("6. Mark as Incomplete");
+        System.out.println("7. Delete Task");
+        System.out.println("0. Quit");   
+        System.out.print("Choose an Edit: ");
+        int choice = scanner.nextInt();
+        scanner.nextLine();
+        return choice;
+    }
+
+    private static void editTask(Task task, Scanner scanner){
+        int choice = editTaskPrompt(new Scanner(System.in));
+        switch(choice){
+            case 1:
+                System.out.println("Returning to Main Menu...");
+                break;
+            case 2:
+                System.out.print("Enter new task name: ");
+                String newName = scanner.nextLine();
+                task.setName(newName);
+                System.out.println("Task name updated successfully!");
+                break;
+            case 3:
+                String newDueDate;
+                do{
+                    System.out.print("Enter new due date (YYYYMMDD): ");
+                    newDueDate = scanner.nextLine();
+                    if(!checkValidDate(newDueDate)) System.out.println("Sorry, that is not a valid date...\nEnter Another");
+                }while(!checkValidDate(newDueDate));
+                task.setDueDate(newDueDate);
+                System.out.println("Task due date updated successfully!");
+                break;
+            case 4:
+                System.out.print("Enter new priority: ");
+                int newPriority = scanner.nextInt();
+                scanner.nextLine();
+                task.setPriority(newPriority);
+                System.out.println("Task priority updated successfully!");
+                break;
+
+            case 5:
+                task.setIsCompleted(true);
+                System.out.println("Task marked as completed!");
+                break;
+
+            case 6:
+                task.setIsCompleted(false);
+                System.out.println("Task marked as incomplete!");
+                break;
+            case 7:
+                taskList.remove(task);
+                System.out.println("Task deleted successfully!");
+                break;
+            default:
+                System.out.println("Invalid option.");
+        }
+    }
+
     private static int filter(Scanner scanner){
+        System.out.println("1. Return");
         System.out.println("1. By ID (Default)");
         System.out.println("2. By Name");
         System.out.println("3. By Priority");
         System.out.println("4. By Time Left");
-        System.out.println("5. Return");
         System.out.println("0. Quit");
         System.out.print("Choose a filter: ");
         int choice = scanner.nextInt();
@@ -145,7 +254,7 @@ public class ATLAS{
         System.out.println("2. View Top Recommended Tasks");
         System.out.println("3. View All Tasks");
         System.out.println("4. View Completed Tasks");
-        System.out.println("0. Reset A.T.L.A.S");
+        System.out.println("0. Shutdown and Reset A.T.L.A.S");
         System.out.print("Choose an option: ");
         int choice = scanner.nextInt();
         scanner.nextLine();

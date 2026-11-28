@@ -1,0 +1,65 @@
+public class ArrayRankedSequence<E> implements RankedSequence<E> {
+    private Object[] elements;
+    private int size;
+    private int capacity;
+
+    public ArrayRankedSequence() {
+        this.capacity = 10; 
+        this.elements = new Object[capacity];
+        this.size = 0;
+    }
+
+    private void grow() {
+        capacity += 10;
+        Object[] newElements = new Object[capacity];
+        System.arraycopy(elements, 0, newElements, 0, size);
+        elements = newElements;
+    }
+
+    @Override
+    public E elementAtRank(int r) {
+        if (r < 0 || r >= size) {
+            throw new IndexOutOfBoundsException();
+        }
+        return (E) elements[r];
+    }
+
+    @Override
+    public void replaceAtRank(int r, E e) {
+        if (r < 0 || r >= size) {
+            throw new IndexOutOfBoundsException();
+        }
+        elements[r] = e;
+    }
+
+    @Override
+    public void insertAtRank(int r, E e) {
+        if (r < 0 || r > size) throw new IndexOutOfBoundsException();
+        if (size == capacity) grow();
+
+        System.arraycopy(elements, r, elements, r + 1, size - r);
+        elements[r] = e;
+        size++;
+    }   
+
+    @Override
+    public void deleteAtRank(int r) {
+        if (r < 0 || r >= size) {
+            throw new IndexOutOfBoundsException();
+        }
+        System.arraycopy(elements, r + 1, elements, r, size - r - 1);
+        elements[size - 1] = null; 
+        size--;
+    }
+
+    @Override
+    public int getSize() {
+        return size;
+    }
+
+    @Override
+    public boolean isEmpty() {
+        return size == 0;
+    }
+    
+}
