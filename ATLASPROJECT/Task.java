@@ -13,7 +13,16 @@ public class Task implements Serializable {
     private long timeLeft; // in minutes
     private static final DateTimeFormatter format = DateTimeFormatter.BASIC_ISO_DATE;
     
-// Main constructor with explicit parameters
+/**
+ * Creates a new Task with the specified parameters.
+ * 
+ * @param taskID Custom ID for the task
+ * @param taskName Name of the task
+ * @param dueDate Due date of the task in YYYYMMDD format
+ * @param priority Priority of the task 1-5, 1 high
+ * @param isCompleted if its complete
+ * @param timeLeft Time left for the task in minutes
+ */
 public Task(int taskID, String taskName, String dueDate, int priority, boolean isCompleted, long timeLeft){
     this.ID = taskID;
     this.name = taskName;
@@ -23,7 +32,14 @@ public Task(int taskID, String taskName, String dueDate, int priority, boolean i
     this.timeLeft = timeLeft;
 }
 
-// Simplified constructor that only takes four paraneters and assumes the other fields
+/**
+ * Creates a new Task with the abstracted parameters.
+ * 
+ * @param taskID Custom ID for the task
+ * @param taskName Name of the task
+ * @param dueDate Due date of the task in YYYYMMDD format
+ * @param priority Priority of the task 1-5, 1 high
+ */
 public Task(int taskID, String taskName, String dueDate, int priority) {
     this.ID = taskID;
     this.name = taskName;
@@ -53,6 +69,7 @@ public Task(int taskID, String taskName, String dueDate, int priority) {
         return isCompleted;
         
     }
+
     public long getTimeLeft() {
         LocalDate time = LocalDate.now();
         String T = time.toString();
@@ -96,13 +113,5 @@ public Task(int taskID, String taskName, String dueDate, int priority) {
         return taskDesc;
 
     }
-
-
-
-    
-
-  
-    
-    
     
 }

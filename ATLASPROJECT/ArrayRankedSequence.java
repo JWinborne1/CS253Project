@@ -29,7 +29,7 @@ public class ArrayRankedSequence<E> implements RankedSequence<E> {
     /**
      * Adds an element to the end of the sequence
      * 
-     * @param e
+     * @param e the element to add
      */
     public void add(E e) {
         if (size == capacity) {
@@ -42,8 +42,8 @@ public class ArrayRankedSequence<E> implements RankedSequence<E> {
     /**
      * Returns the element at the specified rank
      * 
-     * @param r
-     * @return
+     * @param r the rank of the element to return
+     * @return the element at the specified rank
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -57,8 +57,8 @@ public class ArrayRankedSequence<E> implements RankedSequence<E> {
     /**
      * Replaces the element at the specified rank with the specified element
      * 
-     * @param r
-     * @param e
+     * @param r the rank of the element to replace
+     * @param e the element to be stored at the specified rank
      */
     @Override
     public void replaceAtRank(int r, E e) {
@@ -71,8 +71,8 @@ public class ArrayRankedSequence<E> implements RankedSequence<E> {
     /**
      * Inserts an element at the specified rank
      * 
-     * @param r
-     * @param e
+     * @param r the rank at which the element is to be inserted
+     * @param e the element to be inserted
      */
     @Override
     public void insertAtRank(int r, E e) {
@@ -87,7 +87,7 @@ public class ArrayRankedSequence<E> implements RankedSequence<E> {
     /**
      * Deletes the element at the specified rank
      * 
-     * @param r
+     * @param r the rank of the element to be deleted
      */
     @Override
     public void deleteAtRank(int r) {
@@ -102,7 +102,7 @@ public class ArrayRankedSequence<E> implements RankedSequence<E> {
     /**
      * Returns the number of elements in the sequence
      * 
-     * @return
+     * @return number of elements in the sequence
      */
     @Override
     public int getSize() {
@@ -112,7 +112,7 @@ public class ArrayRankedSequence<E> implements RankedSequence<E> {
     /**
      * Returns true if the sequence is empty, false otherwise
      * 
-     * @return
+     * @return true if empty
      */
     @Override
     public boolean isEmpty() {

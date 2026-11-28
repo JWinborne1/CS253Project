@@ -31,6 +31,7 @@ public class ATLAS{
      * Starts the interface for ATLAS
      */
     private static void startUpSequence() {
+        // Opening Dialogue
         System.out.println("Starting up A.T.L.A.S...");
         Scanner scanner = new Scanner(System.in);
         if(name == null){
@@ -46,30 +47,40 @@ public class ATLAS{
             System.out.println("Welcome back, " + name + ", are you ready to complete your tasks today?");
         }
         
-
+        // Start of Main Menu Options
         int choice;
         do {
             choice = ATLASMenu(scanner);
             switch (choice) {
+                // Adding Task
                 case 1:
                     taskGenerator(scanner);
                     break;
+
+                // Viewing Recommended Tasks
                 case 2:
                     System.out.println("How mnay recommended tasks would you like to see?:");
                     int n = scanner.nextInt();
                     recommendedTasks(n);
                     break;
+
+                // Viewing All Tasks
                 case 3:
                     System.out.println("Here are all of your tasks, Try to get some done would ya:");
                     orderTasksByFilter(Comparator.comparing(Task::getID));
                     listAllTasks();
                     if(taskList.isEmpty()) break;
+
+                    // Manipulating Tasks
                     System.out.println("\nWould you like to sort or edit tasks? \n1. Return to Main Menu \n2. Edit a Task \n3. Sort Tasks \n0. Quit");
                     choice = scanner.nextInt();
                     switch(choice){
+                        // Return to Main Menu
                         case 1:
                             System.out.println("Returning to Main Menu...");
                             break;
+
+                        // Edit a Task
                         case 2:
                             int taskID = chooseTask(scanner);
                             if(taskID == 0) break;
@@ -88,24 +99,33 @@ public class ATLAS{
                                 System.out.println("Sorry, but the task with ID: " + taskID + " was not found.");
                             }
                             break;
+
+                        // Sort Tasks
                         case 3:
                             filterToSort(scanner);
                             break;
+
+                        // Quit
                         case 0:
                             System.out.println("Quitting... Come back soon!");
                             break;
                         default:
                             System.out.println("Invalid option.");
                     }
-
                     break;
+
+                // Viewing Completed Tasks
                 case 4:
                     System.out.println("4. View Completed Tasks");
                     if(!listTasksByFilter(Task::isCompleted, Comparator.comparing(Task::isCompleted))) System.out.println("You have completed no tasks!, GET TO WORK!");
                     break;
+
+                // Quitting
                 case 0:
                     System.out.println("Quitting... See you again soon!");
                     break;
+
+                // Resetting and Clearing
                 case 9:
                     reset();
                     saveMemory();
@@ -118,9 +138,14 @@ public class ATLAS{
         } while (choice != 0 && choice != 9);
 
         scanner.close();
-       
         }
 
+    /**
+     * Gives the options for the main menu 
+     * 
+     * @param scanner Scanner object for user input
+     * @return the user's choice as an integer
+     */
     private static int ATLASMenu(Scanner scanner) {
         System.out.println("\nA.T.L.A.S. Menu");
         System.out.println("1. Add New Task");
@@ -147,7 +172,7 @@ public class ATLAS{
         System.out.print("Please Enter the task name: ");
         String taskName = scanner.nextLine();
         String dueDate = "";
-        do{
+        do{ // Valid Date Check
             System.out.print("Enter due date (YYYYMMDD): ");
             dueDate = scanner.next();    
             if(!checkValidDate(dueDate)) System.out.println("Sorry, that is not a valid date...\nEnter Another");
@@ -174,7 +199,12 @@ public class ATLAS{
         return taskID;
     }
 
-
+    /**
+     * Prompts the user with options to edit a task
+     * 
+     * @param scanner Scanner object for user input
+     * @return the user's choice as an integer
+     */
     private static int editTaskPrompt(Scanner scanner){
         System.out.println("1. Return to Main Menu");
         System.out.println("2. Edit Task Name");
@@ -190,14 +220,23 @@ public class ATLAS{
         return choice;
     }
 
+    /**
+     * Prompts the user with options to edit a task and performs the chosen action
+     * 
+     * @param task the task to be edited
+     * @param scanner Scanner object for user input
+     */
     private static void editTask(Task task, Scanner scanner){
         int choice;
         do{
             choice = editTaskPrompt(scanner);
             switch(choice){
+                // Return to Main Menu
                 case 1:
                     System.out.println("Returning to Main Menu...");
                     break;
+
+                // Edit Task Name
                 case 2:
                     System.out.print("Enter new task name: ");
                     String newName = scanner.nextLine();
@@ -205,6 +244,8 @@ public class ATLAS{
                     saveMemory();
                     System.out.println("Task name updated successfully!");
                     break;
+
+                // Edit Due Date
                 case 3:
                     String newDueDate;
                     do{
@@ -216,6 +257,8 @@ public class ATLAS{
                     saveMemory();
                     System.out.println("Task due date updated successfully!");
                     break;
+
+                // Edit Priority
                 case 4:
                     System.out.print("Enter new priority: ");
                     int newPriority = scanner.nextInt();
@@ -225,17 +268,21 @@ public class ATLAS{
                     System.out.println("Task priority updated successfully!");
                     break;
 
+                // Mark as Completed
                 case 5:
                     task.setIsCompleted(true);
                     saveMemory();
                     System.out.println("Task marked as completed!");
                     break;
 
+                // Mark as Incomplete
                 case 6:
                     task.setIsCompleted(false);
                     saveMemory();
                     System.out.println("Task marked as incomplete!");
                     break;
+
+                // Delete Task
                 case 7:
                     if (rankOf(task) == -1) {
                         System.out.println("Task not found.");
@@ -245,6 +292,8 @@ public class ATLAS{
                         System.out.println("Task deleted successfully!");
                     }
                     break;
+
+                // Quit
                 case 0:
                     System.out.println("Quitting... Goodbye!");
                     break;
@@ -256,23 +305,30 @@ public class ATLAS{
 
     // Helpers
 
-    // Uses simple constructor to create task
+    /**
+     * Creates a new task with a unique ID based on the current maximum ID in the task list
+     * 
+     * @param taskName the name of the task
+     * @param dueDate the due date of the task
+     * @param priority the priority of the task
+     * @return the created task
+     */
     private static Task createTask(String taskName, String dueDate, int priority) {
         int maxId = 0;
         for (int i = 0; i < taskList.getSize(); i++) {
             maxId = Math.max(maxId, taskList.elementAtRank(i).getID());
         }
-        Task T = new Task(maxId + 1, taskName, dueDate, priority);
+        Task T = new Task(maxId + 1, taskName, dueDate, priority); // Start ID at 1 so no conflicts with 0 option
         T.setID(maxId + 1);
         return T;
     }
 
-    
-    private static Task customTask(int taskID, String taskName, String dueDate, int priority, boolean isCompleted, long timeLeft){
-        Task T = new Task(taskID, taskName, dueDate, priority, isCompleted, timeLeft);
-        return T;
-    }
-
+    /**
+     * Finds the rank of a task in the task list
+     * 
+     * @param t the task to find
+     * @return the rank of the task, or -1 if not found
+     */
     private static int rankOf(Task t) {
         for (int i = 0; i < taskList.getSize(); i++) {
             if (taskList.elementAtRank(i) == t) return i;
@@ -280,11 +336,19 @@ public class ATLAS{
         return -1;
     }
 
+    /**
+     * Orders tasks by a specified filter
+     * 
+     * @param c the comparator to use for sorting
+     */
     private static void orderTasksByFilter(Comparator<Task> c){
         MergeSort<Task> m = new MergeSort<>();
         m.sort(taskList, c);
     }
 
+    /**
+     * Adds test tasks to the task list for testing purposes
+     */
     private static void testTask(){
         // Overdue Tasks
         taskList.add(createTask("Return library books", "20261120", 2));
@@ -343,33 +407,44 @@ public class ATLAS{
         do{
             choice = filter(scanner);
             switch(choice){
+                // Return to Main Menu
                 case 1:
                     System.out.println("Returning to Main Menu...");
                     break;
+
+                // Sort by ID
                 case 2:
                     System.out.println("Sorting...");
                     orderTasksByFilter(Comparator.comparing(Task::getID));
                     listAllTasks();
                     System.out.println("\nSorted by: ID");
                     break;
+
+                // Sort by Name
                 case 3:
                     System.out.println("Sorting...");
                     orderTasksByFilter(Comparator.comparing(Task::getName));
                     listAllTasks();
                     System.out.println("\nSorted by: Name");
                     break;
+
+                // Sort by Priority
                 case 4:
                     System.out.println("Sorting...");
                     orderTasksByFilter(Comparator.comparing(Task::getPriority));
                     listAllTasks();
                     System.out.println("\nSorted by: Priority");
                     break;
+
+                // Sort by Time Left
                 case 5:
                     System.out.println("Sorting...");
                     orderTasksByFilter(Comparator.comparing(Task::getTimeLeft));
                     listAllTasks();
                     System.out.println("\nSorted by: TimeLeft");
                     break;
+
+                // Quit
                 case 0:
                     System.out.println("Quitting... Remember me!");
                     break;
@@ -380,6 +455,12 @@ public class ATLAS{
         }while(choice != 0 && choice != 1);
     }
 
+    /**
+     * Prompts the user to choose a filter for sorting tasks
+     * 
+     * @param scanner
+     * @return
+     */
     private static int filter(Scanner scanner){
         System.out.println("1. Return");
         System.out.println("2. By ID (Default)");
@@ -393,26 +474,38 @@ public class ATLAS{
         return choice;
     }
 
+    /**
+     * Displays the top n recommended tasks based on priority and time left
+     * 
+     * @param n number of tasks to show
+     */
     private static void recommendedTasks(int n){
         LinkedPriorityQueue<Task> pq = new LinkedPriorityQueue<>(
-        Comparator.comparing(Task::getPriority).thenComparing(Task::getTimeLeft));
+        Comparator.comparing(Task::getPriority).thenComparing(Task::getTimeLeft)); // 
 
+        // Add tasks to queue
         for (int i = 0; i < taskList.getSize(); i++) {
             Task t = taskList.elementAtRank(i);
             if (!t.isCompleted()) pq.enqueue(t);
         }
 
+        // Empty case
         if (pq.isEmpty()) {
             System.out.println("No recommended tasks, You're good for now...");
             return;
         }
+
+        // Display top n tasks
         for (int i = 0; i < n && !pq.isEmpty(); i++) {
-            System.out.println(pq.dequeue()); // dequeue() removes the best remaining task
+            System.out.println(pq.dequeue()); //removes the best remaining task
         }
     }
 
     // Listing
 
+    /**
+     * Lists all tasks in the task list
+     */
     private static void listAllTasks() {
         if (taskList.isEmpty()) {
             System.out.println("No tasks available.");
@@ -425,14 +518,20 @@ public class ATLAS{
         }
     }
 
-    
+    /**
+     * Lists tasks based on a specified filter
+     * 
+     * @param filter the predicate to filter tasks
+     * @param c the comparator to sort tasks
+     * @return true if tasks were listed, false if no tasks matched the filter
+     */
     private static boolean listTasksByFilter(Predicate<Task> filter, Comparator<Task> c) {
         if (taskList.isEmpty()) {
             System.out.println("No tasks available.");
             return false;
         }
 
-        ArrayList<Task> filteredTasks = new ArrayList<>();
+        ArrayList<Task> filteredTasks = new ArrayList<>(); // Temp arraylist for sorting and filtering tasks
         
         for(int i = 0; i < taskList.getSize(); i++){
             Task task = taskList.elementAtRank(i);
@@ -440,13 +539,15 @@ public class ATLAS{
                 filteredTasks.add(task);
             }
         }
-
+        // No tasks matching filter
         if(filteredTasks.isEmpty()){
             return false;
         }
 
+        // Sort the filtered tasks
         filteredTasks.sort(c);
 
+        // Display the filtered and sorted tasks
         for(Task task : filteredTasks){
             System.out.println(task.toString());
         }
@@ -455,20 +556,30 @@ public class ATLAS{
 
     // Date checker
 
+    /**
+     * Checks if a given date string is valid and not in the past
+     * 
+     * @param date the date string in YYYYMMDD format
+     * @return true if valid date
+     */
     private static boolean checkValidDate(String date){
 
+        // Length check
         if (date == null || date.length() != 8) return false;
         for (int i = 0; i < 8; i++) {
             char c = date.charAt(i);
             if (c < '0' || c > '9') return false;
         }
 
+        // Split the date into year, month, and day
         int year  = Integer.parseInt(date.substring(0, 4));
         int month = Integer.parseInt(date.substring(4, 6));
         int day   = Integer.parseInt(date.substring(6, 8));
 
+        // Days in a Month, Month in a year check
         if (month < 1 || month > 12 || day < 1) return false;
 
+        // Ordered checks for days in a month with leap yaer
         int[] daysInMonth = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
         int maxDay = daysInMonth[month - 1];
         boolean leap = (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
@@ -476,6 +587,7 @@ public class ATLAS{
 
         if (day > maxDay) return false;
 
+        // Check if past date
         LocalDate today = LocalDate.now();
         int todayNum = today.getYear() * 10000
                      + today.getMonthValue() * 100
@@ -487,6 +599,9 @@ public class ATLAS{
 
     // Memory
 
+    /**
+     * Saves the current task list to memory and name
+     */
     private static void saveMemory(){
         ArrayList<Task> tasks = new ArrayList<>();
         for (int i = 0; i < taskList.getSize(); i++) {
@@ -495,6 +610,9 @@ public class ATLAS{
         Memory.save(name, tasks);
     }
 
+    /**
+     * Initializes the task list from memory
+     */
     private static void initializeMemory(){
         Memory.SaveData data = Memory.load();
         if (data == null) {
