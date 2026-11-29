@@ -115,9 +115,9 @@ public Task(int taskID, String taskName, String dueDate, int priority) {
         }
         if(timeLeft <= 0){
             if(!isCompleted)
-                taskDesc += "\nTime Left: " + Math.abs(timeLeft) + " days OVERDUE!!!";
+                taskDesc += "\nTime Left: " + Math.abs(getTimeLeft()) + " days OVERDUE!!!";
             else
-                taskDesc += "\nTime Since Due: " + Math.abs(timeLeft) + " days";
+                taskDesc += "\nTime Since Due: " + Math.abs(getTimeLeft()) + " days";
         }
         taskDesc += "\nComplete: " + isCompleted;
         return taskDesc;

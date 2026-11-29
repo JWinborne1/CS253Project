@@ -1,18 +1,10 @@
 package ATLASPROJECT;
-
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
 import java.util.Scanner;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.LinkedList;
-import java.util.PriorityQueue;
-import java.time.Year;
-import java.time.LocalDate;
 import java.util.function.Predicate;
 import java.util.Random;
 
-@SuppressWarnings("unused")
 public class ATLAS{
     
     private static Random rand = new Random();
@@ -109,60 +101,7 @@ public class ATLAS{
                     } 
                     orderTasksByFilter(Comparator.comparing(Task::getID));
                     // Manipulating Tasks
-                    int subChoice;
-                    do{
-                        // Deleting causing empty tasklist
-                        if(taskList.isEmpty()){
-                            System.out.println("\n\n\nNo tasks left... Seems you deleted all of them");
-                            break;
-                        }
-                        System.out.println("\n\n\nHere are all of your tasks \nTry to get some done would ya:");
-                        if(taskList.getSize() > 10) System.out.println("\nWow theres a lot of tasks in here...");
-
-                        listAllTasks();
-                        System.out.println("\n\n\nWould you like to sort or edit tasks? \n1. Return to Main Menu \n2. Edit a Task \n3. Sort Tasks \n0. Quit\n");
-                        System.out.print("Choose an option: ");
-                        subChoice = readInt(scanner);
-                        switch(subChoice){
-                        // Return to Main Menu
-                        case 1:
-                            System.out.println("\n\n\nReturning to Main Menu...");
-                            break;
-
-                        // Edit a Task
-                        case 2:
-                            int taskID = chooseTask(scanner);
-                            if(taskID == 0) break;
-                                Task taskToEdit = null;
-                            for(int i = 0; i < taskList.getSize(); i++){
-                                Task task = taskList.elementAtRank(i);
-                                if(task.getID() == taskID){
-                                    taskToEdit = task;
-                                    break;
-                                }
-                            }
-                            if(taskToEdit != null){
-                                editTask(taskToEdit, scanner);
-                            } else {
-                                System.out.println("\n\n\nSorry, but the task with ID: " + taskID + " was not found.");
-                            }
-                            break;
-
-                        // Sort Tasks
-                        case 3:
-                            filterToSort(scanner);
-                            break;
-
-                        // Quit
-                        case 0:
-                            System.out.println("\n\n\nQuitting... Come back soon!");
-                            choice = 0;
-                            break;
-                        default:
-                            System.out.println("\n\n\nInvalid option.");
-                            break;
-                        }
-                    }while(subChoice != 1 && subChoice != 0);
+                    viewAllTasks(scanner);
                     break;
 
                 // Viewing Completed Tasks
@@ -257,6 +196,58 @@ public class ATLAS{
         System.out.print("\n\n\nEnter the ID of the task you want to choose (0 to cancel): ");
         int taskID = readInt(scanner);
         return taskID;
+    }
+
+    private static void viewAllTasks(Scanner scanner){
+        int subChoice;
+        do{
+            // Deleting causing empty tasklist
+            if(taskList.isEmpty()){
+                System.out.println("\n\n\nNo tasks left... Seems you deleted all of them");
+                break;
+            }
+            System.out.println("\n\n\nHere are all of your tasks \nTry to get some done would ya:");
+            if(taskList.getSize() > 10) System.out.println("\nWow theres a lot of tasks in here...");
+
+            listAllTasks();
+            System.out.println("\n\n\nWould you like to sort or edit tasks? \n1. Return to Main Menu \n2. Edit a Task \n3. Sort Tasks\n");
+            System.out.print("Choose an option: ");
+            subChoice = readInt(scanner);
+            switch(subChoice){
+            // Return to Main Menu
+            case 1:
+                System.out.println("\n\n\nReturning to Main Menu...");
+                break;
+
+            // Edit a Task
+            case 2:
+                int taskID = chooseTask(scanner);
+                if(taskID == 0) break;
+                    Task taskToEdit = null;
+                for(int i = 0; i < taskList.getSize(); i++){
+                    Task task = taskList.elementAtRank(i);
+                    if(task.getID() == taskID){
+                        taskToEdit = task;
+                        break;
+                    }
+                }
+                if(taskToEdit != null){
+                    editTask(taskToEdit, scanner);
+                } else {
+                    System.out.println("\n\n\nSorry, but the task with ID: " + taskID + " was not found.");
+                }
+                break;
+
+            // Sort Tasks
+            case 3:
+                filterToSort(scanner);
+                break;
+
+            default:
+                System.out.println("\n\n\nInvalid option.");
+                break;
+            }
+        }while(subChoice != 1 && subChoice != 0);
     }
 
     /**
@@ -361,7 +352,7 @@ public class ATLAS{
                         // Double check
                         int n;
                         do{
-                            System.out.println("\n\nARE YOU SURE YOU WANT TO DELETE THIS TASK? \nTHIS CANNOT BE UNDONE!\n\n\n1.Yes\n2.No\n");
+                            System.out.println("\n\n\nARE YOU SURE YOU WANT TO DELETE THIS TASK? \nTHIS CANNOT BE UNDONE!\n\n\n1.Yes\n2.No\n");
                             System.out.print("Choose an option: ");
                             n = readInt(scanner);
                             switch(n){
@@ -378,7 +369,7 @@ public class ATLAS{
                                 break;
 
                             default:
-                                System.out.println("Invalid Option, Try again...\n");
+                                System.out.println("\n\n\nInvalid Option, Try again...\n");
                                 break;
 
                             }
@@ -488,13 +479,13 @@ public class ATLAS{
     * @param scanner Scanner for user input
     */
     private static int readInt(Scanner scanner) {
-    while (true) {
+        while (true) {
         String line = scanner.nextLine().trim();
-        try {
-            return Integer.parseInt(line);
-        } catch (NumberFormatException e) {
-            System.out.print("\n\n\nHey I asked for a number: ");
-        }
+            try {
+                return Integer.parseInt(line);
+            } catch (NumberFormatException e) {
+                System.out.print("\n\n\nHey I asked for a number: ");
+            }
         }
     }
 
