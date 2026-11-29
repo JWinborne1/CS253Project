@@ -3,9 +3,9 @@ package ATLASPROJECT;
 import java.util.Comparator;
 public class LinkedPriorityQueue<E> implements Queue<E> {
 
-    private class Node<E> {
+    private class Node<T> {
         E data;
-        Node<E> next;
+        Node<T> next;
 
         public Node(E data) {
             this.data = data;
@@ -43,7 +43,7 @@ public class LinkedPriorityQueue<E> implements Queue<E> {
             head = node;
         } else { // Find positions to insert
             Node<E> cur = head;
-            while (cur.next != null && c.compare(cur.next.data, e) <= 0) { // Equals priority use FIFO
+            while (cur.next != null && c.compare(cur.next.data, e) <= 0) { // Equal priority use FIFO
                 cur = cur.next;
             }
             node.next = cur.next;
