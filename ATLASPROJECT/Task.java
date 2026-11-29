@@ -110,10 +110,13 @@ public Task(int taskID, String taskName, String dueDate, int priority) {
         taskDesc += "\nTask: " + name;
         taskDesc += "\nDue: " + month + "/" + day + "/" + year;
         taskDesc += "\nPriority: " + priority;
-        if(timeLeft > -1){
-        taskDesc += "\nTime Left: " + timeLeft + " days";
+        if(getTimeLeft() > 0){
+        taskDesc += "\nTime Left: " + getTimeLeft() + " days";
         }
-        if(timeLeft <= 0){
+        else if(getTimeLeft() == 0){
+            taskDesc += "\nDUE TODAY!";
+        }
+        else if(getTimeLeft() < 0){
             if(!isCompleted)
                 taskDesc += "\nTime Left: " + Math.abs(getTimeLeft()) + " days OVERDUE!!!";
             else
