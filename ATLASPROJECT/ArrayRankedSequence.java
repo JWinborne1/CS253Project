@@ -24,8 +24,6 @@ public class ArrayRankedSequence<E> implements RankedSequence<E> {
         elements = newElements;
     }
 
-    
-
     /**
      * Adds an element to the end of the sequence
      * 

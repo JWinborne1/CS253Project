@@ -98,16 +98,26 @@ public Task(int taskID, String taskName, String dueDate, int priority) {
     }
 
     public String toString(){
-        String 
-        taskDesc  = "\nID: " + ID;
+
+        int year  = Integer.parseInt(dueDate.substring(0, 4));
+        int month = Integer.parseInt(dueDate.substring(4, 6));
+        int day   = Integer.parseInt(dueDate.substring(6, 8));
+        
+        String taskDesc = "";
+        if(isCompleted)
+            taskDesc += "\nTASK COMPLETE!";
+        taskDesc += "\nID: " + ID;
         taskDesc += "\nTask: " + name;
-        taskDesc += "\nDue: " + dueDate;
+        taskDesc += "\nDue: " + month + "/" + day + "/" + year;
         taskDesc += "\nPriority: " + priority;
         if(timeLeft > -1){
         taskDesc += "\nTime Left: " + timeLeft + " days";
         }
-        if(timeLeft < 0){
-            taskDesc += "\nTime Left: " + Math.abs(timeLeft) + " days OVERDUE!!!";
+        if(timeLeft <= 0){
+            if(!isCompleted)
+                taskDesc += "\nTime Left: " + Math.abs(timeLeft) + " days OVERDUE!!!";
+            else
+                taskDesc += "\nTime Since Due: " + Math.abs(timeLeft) + " days";
         }
         taskDesc += "\nComplete: " + isCompleted;
         return taskDesc;
