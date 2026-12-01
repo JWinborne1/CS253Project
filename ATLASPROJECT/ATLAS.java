@@ -38,7 +38,7 @@ public class ATLAS{
             saveMemory();
             System.out.println("\n\n\nHello " + name + ", How may I assist a wonderful person like you today! \nMy name is A.T.L.A.S\nYour personal assistant trying to limit academic suffering.\nI remember you and your tasks between executions so don't be afraid to take a break at any time!");
         }else{ // Random starting dialogue
-            int dialogue = rand.nextInt(5);
+            int dialogue = rand.nextInt(6);
             
             System.out.println("\nMy name is A.T.L.A.S\nYour personal assistant trying to limit academic suffering.\nI remember you and your tasks between executions so don't be afraid to take a break at any time!");
             switch(dialogue){
