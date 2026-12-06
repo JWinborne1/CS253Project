@@ -11,7 +11,7 @@ public class MergeSort<E> {
      * @param seq RanekedSequence to sort
      * @param c Comparator defining the order
      */
-    public void sort(ArrayRankedSequence<E> seq, Comparator<? super E> c) {
+    public void sort(RankedSequence<E> seq, Comparator<? super E> c) {
         int n = seq.getSize();
         if (n < 2) return; // Base
 
@@ -28,7 +28,7 @@ public class MergeSort<E> {
      * @param max Maximum rank of the range to sort
      * @param c Comparator defining the order
      */
-    private void mergeSort(ArrayRankedSequence<E> seq, Object[] temp, int min, int max, Comparator<? super E> c) {
+    private void mergeSort(RankedSequence<E> seq, Object[] temp, int min, int max, Comparator<? super E> c) {
         if (min >= max) return; // Base case, crossing ranges
 
         int mid = min + (max - min) / 2;
@@ -48,7 +48,7 @@ public class MergeSort<E> {
      * @param c Comparator defining the order
      */
     @SuppressWarnings("unchecked")
-    private void merge(ArrayRankedSequence<E> seq, Object[] temp, int min, int mid, int max, Comparator<? super E> c) {
+    private void merge(RankedSequence<E> seq, Object[] temp, int min, int mid, int max, Comparator<? super E> c) {
         for (int k = min; k <= max; k++) { // Copy into buffer
             temp[k] = seq.elementAtRank(k);
         }

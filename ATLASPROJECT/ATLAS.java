@@ -8,7 +8,7 @@ import java.util.Random;
 public class ATLAS{
     
     private static Random rand = new Random();
-    private static ArrayRankedSequence<Task> taskList = new ArrayRankedSequence<>();
+    private static RankedSequence<Task> taskList = new ArrayRankedSequence<>();
     private static String name = null;
     public static void main(String[] args) {
         initializeMemory();
@@ -601,7 +601,7 @@ public class ATLAS{
      * @param n number of tasks to show
      */
     private static void recommendedTasks(int n){
-        LinkedPriorityQueue<Task> pq = new LinkedPriorityQueue<>(
+        Queue<Task> pq = new LinkedPriorityQueue<>(
         Comparator.comparing(Task::getPriority).thenComparing(Task::getTimeLeft));
 
         // Add tasks to queue
